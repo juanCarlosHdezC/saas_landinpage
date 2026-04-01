@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedFlow AI - Automatización de Citas por WhatsApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#bbcbb9",
+              "on-primary": "#ffffff",
+              "inverse-primary": "#3de273",
+              "surface-container-low": "#f2f4f6",
+              "secondary-container": "#dae2fd",
+              "inverse-on-surface": "#eff1f3",
+              "secondary": "#565e74",
+              "surface-dim": "#d8dadc",
+              "primary-fixed-dim": "#3de273",
+              "on-secondary-fixed": "#131b2e",
+              "secondary-fixed-dim": "#bec6e0",
+              "primary": "#006d2f",
+              "on-error": "#ffffff",
+              "secondary-fixed": "#dae2fd",
+              "on-surface-variant": "#3c4a3d",
+              "surface-bright": "#f7f9fb",
+              "surface-container-high": "#e6e8ea",
+              "surface-variant": "#e0e3e5",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-tertiary-fixed": "#001a42",
+              "on-primary-fixed": "#002109",
+              "tertiary-fixed": "#d8e2ff",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#3f465c",
+              "on-surface": "#191c1e",
+              "tertiary-fixed-dim": "#adc6ff",
+              "primary-container": "#25d366",
+              "surface-container-highest": "#e0e3e5",
+              "on-tertiary-container": "#004699",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#005322",
+              "surface-container": "#eceef0",
+              "tertiary": "#005ac2",
+              "error-container": "#ffdad6",
+              "surface": "#f7f9fb",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#66ff8e",
+              "on-tertiary-fixed-variant": "#004395",
+              "on-background": "#191c1e",
+              "on-tertiary": "#ffffff",
+              "outline": "#6c7b6b",
+              "on-primary-container": "#005523",
+              "tertiary-container": "#97b8ff",
+              "on-secondary-container": "#5c647a",
+              "surface-tint": "#006d2f",
+              "background": "#f7f9fb"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+      .glass-morphism { backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.8); }
+      .text-balance { text-wrap: balance; }
+      .animate-bounce-subtle { animation: bounce 3s infinite; }
+      @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm h-20">
+<div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+<div class="text-xl font-bold tracking-tight text-slate-900 dark:text-white font-headline">MedFlow AI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-emerald-600 dark:text-emerald-400 font-semibold border-b-2 border-emerald-600 font-label text-sm tracking-widest" href="#">PRODUCT</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors font-label text-sm tracking-widest" href="#">FEATURES</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors font-label text-sm tracking-widest" href="#">PRICING</a>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2.5 rounded hover:scale-95 active:opacity-80 transition-all font-semibold text-sm">Start Demo</button>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-24 md:py-32 bg-surface">
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8 z-10">
+<span class="inline-block py-1 px-3 rounded-full bg-secondary-container text-on-secondary-container font-label text-xs font-bold tracking-wider">AI APPOINTMENT SCHEDULING</span>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold text-on-surface leading-[1.1] tracking-tight text-balance">
+                        Automatiza tus citas por WhatsApp y <span class="text-primary">deja de perder clientes</span>
+</h1>
+<p class="text-body text-lg text-secondary max-w-lg leading-relaxed">
+                        Tu clínica disponible 24/7. Nuestra IA gestiona turnos, cancelaciones y recordatorios directamente en WhatsApp, sin que muevas un dedo.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 hover:scale-105 transition-transform">
+                            Agendar demo por WhatsApp
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="bg-surface-container-lowest border border-outline-variant/30 text-on-surface px-8 py-4 rounded-lg font-bold hover:bg-surface-container-low transition-colors">
+                            Ver cómo funciona
+                        </button>
+</div>
+</div>
+<div class="relative lg:h-[600px] flex items-center justify-center">
+<!-- Asymmetric Mockup Layout -->
+<div class="relative w-full h-full">
+<!-- Desktop Dashboard Mockup -->
+<div class="absolute top-0 right-0 w-full md:w-5/6 bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden border border-outline-variant/10">
+<div class="h-8 bg-surface-container-high flex items-center px-4 gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary-fixed-dim/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary-container/40"></div>
+</div>
+<img class="w-full h-[400px] object-cover opacity-90" data-alt="Interface of a medical management dashboard showing calendars, patient statistics, and analytics charts with clean design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALxhmXLaNzi6eh9tTxq0za9PbDaM5g2URyIF_cxpq66TGnb7E1QHWt0EfwIq9rs2i9occFtnpKRNNj4fV8R84a-qZ9Iy2WV5lu3GK1nWwN2E2F77bn7HLAZkca9XzDDl5sE9vfxNr04xQKH62slbGBwNk07a-PLKrAgFHf9L4jZyu3MqzKlBJHFk8FTvOo8scUDfG14xsjVKnCICFO8amCfGZzgz3CB6MDQCPFf-mYflWJxTl3ZYa2PHCCE-n7FI68eKUb5z8cqNPq"/>
+</div>
+<!-- Mobile WhatsApp Mockup -->
+<div class="absolute -bottom-8 left-0 md:left-12 w-64 h-[480px] bg-white rounded-[2.5rem] shadow-2xl border-[8px] border-on-surface/5 overflow-hidden z-20">
+<div class="bg-[#075e54] text-white p-4 pt-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high"></div>
+<div>
+<p class="text-xs font-bold leading-tight">MedFlow Assistant</p>
+<p class="text-[10px] opacity-70">En línea</p>
+</div>
+</div>
+<div class="p-3 space-y-3 bg-[#e5ddd5] h-full overflow-y-auto">
+<div class="bg-white p-2.5 rounded-lg rounded-tl-none shadow-sm max-w-[85%] text-xs">
+                                    ¡Hola! Quiero agendar una cita para dermatología.
+                                </div>
+<div class="bg-[#dcf8c6] p-2.5 rounded-lg rounded-tr-none shadow-sm max-w-[85%] ml-auto text-xs">
+                                    ¡Claro! Tengo disponibilidad mañana a las 10:00 AM o 4:00 PM. ¿Cuál prefieres?
+                                </div>
+<div class="bg-white p-2.5 rounded-lg rounded-tl-none shadow-sm max-w-[85%] text-xs">
+                                    Mañana a las 10:00 AM está perfecto.
+                                </div>
+<div class="bg-[#dcf8c6] p-2.5 rounded-lg rounded-tr-none shadow-sm max-w-[85%] ml-auto text-xs">
+                                    ¡Cita confirmada! Te esperamos mañana a las 10:00 AM. 🏥
+                                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Problem Section -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline text-3xl md:text-4xl font-bold tracking-tight">El problema de la gestión manual</h2>
+<p class="text-secondary max-w-2xl mx-auto">Cada minuto que pasa sin responder es un paciente que busca otra opción.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-sm">
+<div class="w-12 h-12 bg-error-container rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-error-container" data-icon="timer_off">timer_off</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3">Pierdes clientes por no responder a tiempo</h3>
+<p class="text-secondary text-sm leading-relaxed">El 60% de los pacientes eligen la clínica que responde primero en WhatsApp.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-sm">
+<div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="group_remove">group_remove</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3">Tu equipo se satura</h3>
+<p class="text-secondary text-sm leading-relaxed">El staff gasta el 40% de su día confirmando citas y resolviendo dudas básicas.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg shadow-sm">
+<div class="w-12 h-12 bg-tertiary-container rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="event_busy">event_busy</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3">Tu agenda es un caos</h3>
+<p class="text-secondary text-sm leading-relaxed">Cancelaciones de último minuto y huecos vacíos que afectan tu rentabilidad.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Solution Video Section -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-6 text-center space-y-12">
+<div class="space-y-4">
+<h2 class="font-headline text-4xl font-bold tracking-tight">Tu asistente inteligente en WhatsApp</h2>
+<p class="text-secondary max-w-2xl mx-auto">Mira cómo MedFlow AI transforma la recepción de tu clínica en segundos.</p>
+</div>
+<div class="relative max-w-5xl mx-auto aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-2xl group">
+<img class="w-full h-full object-cover opacity-60" data-alt="Modern medical office with a tablet showing scheduling software, cinematic lighting and professional atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg0vVY2IfrJvIi3mMzdG3rsWyWupQyBsa1dDl8vV1_pTIB7K3eEgkhxWKANDatevxBz3_cVF70_l1y9z8-_9UXc0320fjhrTPfQJLYsg0pEykMbOSvY2M24TiFs8Z2Lxj0puBZTE0cBfxfE807aV--aVX5pAPF5iibfzVfh-H78umf1CNA0p6TqaHOYJ__pumKJ7yaZut7r8vgWnNL2-hm939f4c9fdZQE5Cp4CtBco3KyXdBVK4UkOZzn2JX3CxA7XQ-00Bms0Cm4"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Benefits Grid -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-3 gap-8">
+<div class="lg:col-span-1 space-y-6 self-center">
+<h2 class="font-headline text-4xl font-bold tracking-tight text-balance leading-tight">Diseñado para la eficiencia clínica</h2>
+<p class="text-secondary">No es solo un bot, es una extensión digital de tu equipo médico orientada a resultados.</p>
+</div>
+<div class="lg:col-span-2 grid md:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-lg">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary-container text-xl" data-icon="calendar_today">calendar_today</span>
+</div>
+<h4 class="font-headline font-bold mb-2">Agenda automática 24/7</h4>
+<p class="text-sm text-secondary">Recibe citas mientras duermes. Integración directa con Google Calendar o tu CRM.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-secondary-container text-xl" data-icon="psychiatry">psychiatry</span>
+</div>
+<h4 class="font-headline font-bold mb-2">Reduce carga operativa</h4>
+<p class="text-sm text-secondary">Elimina las llamadas repetitivas y deja que tu equipo se enfoque en el cuidado del paciente.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg">
+<div class="w-10 h-10 bg-tertiary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-tertiary-container text-xl" data-icon="sentiment_satisfied">sentiment_satisfied</span>
+</div>
+<h4 class="font-headline font-bold mb-2">Mejora experiencia</h4>
+<p class="text-sm text-secondary">Los pacientes aman la inmediatez de WhatsApp. Menos fricción, más fidelidad.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-lg">
+<div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary-fixed text-xl" data-icon="trending_up">trending_up</span>
+</div>
+<h4 class="font-headline font-bold mb-2">Incrementa citas</h4>
+<p class="text-sm text-secondary">Recordatorios automáticos que reducen el ausentismo hasta en un 35%.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Steps Section -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<h2 class="font-headline text-3xl md:text-4xl font-bold mb-20 tracking-tight">Cómo funciona</h2>
+<div class="grid md:grid-cols-3 gap-12 relative">
+<div class="hidden md:block absolute top-12 left-1/4 right-1/4 h-0.5 border-t-2 border-dashed border-outline-variant opacity-20"></div>
+<div class="relative space-y-6">
+<div class="w-16 h-16 bg-white border-2 border-primary rounded-full flex items-center justify-center mx-auto text-xl font-bold text-primary z-10 relative">1</div>
+<h3 class="font-headline font-bold text-xl">El cliente escribe</h3>
+<p class="text-secondary text-sm">Cualquier mensaje activa a la IA, desde una duda hasta una solicitud de turno.</p>
+</div>
+<div class="relative space-y-6">
+<div class="w-16 h-16 bg-white border-2 border-primary rounded-full flex items-center justify-center mx-auto text-xl font-bold text-primary z-10 relative">2</div>
+<h3 class="font-headline font-bold text-xl">El bot agenda</h3>
+<p class="text-secondary text-sm">Muestra horarios disponibles en tiempo real y confirma la cita en segundos.</p>
+</div>
+<div class="relative space-y-6">
+<div class="w-16 h-16 bg-white border-2 border-primary rounded-full flex items-center justify-center mx-auto text-xl font-bold text-primary z-10 relative">3</div>
+<h3 class="font-headline font-bold text-xl">Todo se guarda</h3>
+<p class="text-secondary text-sm">La cita se sincroniza con tu dashboard y el paciente recibe su recordatorio.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SaaS Features Showcase -->
+<section class="py-24 bg-surface-container-low overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+<div class="order-2 lg:order-1 relative">
+<div class="p-4 bg-white rounded-2xl shadow-2xl border border-outline-variant/10">
+<img class="rounded-xl shadow-inner" data-alt="High-resolution data analytics dashboard with emerald green accents, showing patient growth charts and appointment volume" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj4GAddRocG1oUl2vM3e-w2-P9wfg93zdkkb7QBxekOqCla9-G0YFYShGC9o8HD68ca7Qw4Rqe18CpCtlEg9sqpN6BQf-tpzr0RefFRwZ3v3SFslb_OX4-txiOsvkSBVD0SqmGbZj9x8J6T159vaRDna7f2EGorFaaHtEga1X2ZW_cfvP4Qdm-SZNL8az77DRi1iMwnwY4wEUD-iaCbsmFl7OvY-v2E8RPWP-pnE0ZrDlrPc2vGOauF4YfaTQa3zf26l44n_oHZx2r"/>
+</div>
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary-container/20 rounded-full blur-3xl"></div>
+</div>
+<div class="order-1 lg:order-2 space-y-10">
+<h2 class="font-headline text-4xl font-bold tracking-tight text-balance">Todo bajo control en un solo panel</h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check">check</span>
+</div>
+<div>
+<h4 class="font-headline font-bold">Gestión de citas</h4>
+<p class="text-sm text-secondary">Arrastra y suelta citas, cambia horarios y notifica cambios al instante.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check">check</span>
+</div>
+<div>
+<h4 class="font-headline font-bold">Panel de pacientes</h4>
+<p class="text-sm text-secondary">Historial completo de conversaciones y visitas para una atención personalizada.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="shrink-0 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check">check</span>
+</div>
+<div>
+<h4 class="font-headline font-bold">Analytics Avanzados</h4>
+<p class="text-sm text-secondary">Mide el rendimiento de tu clínica: tasa de conversión, horas pico y más.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-6 text-center">
+<p class="font-label text-xs font-bold text-secondary mb-12 tracking-widest uppercase">CONFIAN EN NOSOTROS</p>
+<div class="flex flex-wrap justify-center gap-12 md:gap-20 opacity-40 grayscale mb-20">
+<img class="h-8" data-alt="Abstract corporate logo with geometric shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD200xjOzuZzgIxGuHoWs2EVrtmn2XrD3qYIDtmSusVho9Ej9ujiCUm2AIP1YYnJD9HQERrG7ehj4ho2rgYhMgBGw_YAo1nq2OJ1EC8DhTyMzPk2yFk00moGG6l9IvDi_SJCfAX--WsVU19udrLK1A2LOGbEn1klClt2IvPbMfBhLIPQeBLt7Nhg1Y-5X5QigPSupWI_CbjlqN6gHfPedY0Q5kMoqTIWZEOE4q9PeX-KBTAWIS0GfPkoPOJAvE2th-ZRQhsty-AK35C"/>
+<img class="h-8" data-alt="Abstract health tech logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHrmX1dKGmor1N21fyVoaOvAx0EKthdLm5iRi05LMTYiKxh-MIx60caGAa865FMwi9KDKZ-NuOTxS8sYqpOa-XGd1NJK4Z9qf_6jK7bMsFiMpL5w4P0QGXpzvhypRHlp3XW0cb_YqvJhddDCaSbRxligTIF8DHOtv-tCLCswEXDy_U_qHel6lRujEaQcjpaUHt02Nt_oFo3rltlUxZig5-7t8u0tA2nt4V6V05AoPGIk-owD6tnasoXa1iexCOcayrSTMmlsEX-nW4"/>
+<img class="h-8" data-alt="Medical center logo placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp6faJrah3JFk9j8DGeuElVjQ8i9rjRVpUwDyHJK4VHNNPtSGQH4FSJRfoFc9nn2I9Je-8DtDp30PE1mLOD8gvIkJJ69VZuKiYDzOd87iwPHvqRFhYxizoK-g1xaCFRb2VoxhjItdgsLPWIPmfm9Ro7P-lkur7C79T9EbcEFb3eY9PJEePOW3Nanq-oeFdZW6VxYGFrGMQrxXN91LN265BLK39nIv91acAOsLNxSHsvP_hQ7Oh7u_eFATW0oMYSmxrIpedvMN6JEyI"/>
+<img class="h-8" data-alt="Dentistry clinic logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBujyEBUNlWW0-B3ldINGaZ253tOfDUPpmB4wR3kpFxw3mCgsHtQ9BvOvpTdzj-zPEcXNqQKaIRKpXWdHNXCBied2fHk3LRu84dplyR4STTVVK6CVT6TNEQtn5jJ65A5RmizxCwoJtDMQtXQAfpJlCNHGDawypeaahEmNpls8dA7wLuOz7-AgNhuSE_JX9vHBl00c0CKdAdLKOZVnXR1YYONqfANrFfjqm77FXsiN0D40o9_ZBjbNbJx_Q_gL6FSWcP6J4_WiDMTS_Z"/>
+</div>
+<div class="max-w-4xl mx-auto">
+<div class="bg-surface-container-low p-10 rounded-2xl relative">
+<span class="material-symbols-outlined text-primary/20 text-6xl absolute top-6 left-6" data-icon="format_quote">format_quote</span>
+<p class="text-xl md:text-2xl font-medium leading-relaxed mb-8 italic">"Desde que implementamos MedFlow AI, hemos reducido el tiempo de gestión de citas en un 80%. Los pacientes están felices porque no tienen que esperar horas por una respuesta."</p>
+<div class="flex items-center justify-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-dim overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Headshot of a smiling female doctor in white coat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD46U4VxETD6_PUfsl9CDNVosO8B62QkMRps6ZcvOIpVMxhzd5Hea4rZVXAJX93AmlFcyqe-llChv1j0lSO8_Sl1_jOCsq_VEUkxHsdr0TEaS4aSyLTodu8US7wMevNNyGxJLb-cVnQwzFT-rHSR7bgP6Zr1sticTLz5lPruo2JYAIaV0_g5gWckEYem9gpjmDR825c_fjxvTj1VuGe04dhXZdPSk3e1LFV34wcC1rnvKH8bLoDBb4Qsp5U0LuObk9s8kGWLg0qL5R3"/>
+</div>
+<div class="text-left">
+<p class="font-bold">Dra. Elena Ramírez</p>
+<p class="text-xs text-secondary">Directora de Centro Médico SaludPlus</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-3xl mx-auto px-6">
+<h2 class="font-headline text-3xl font-bold text-center mb-12 tracking-tight">Preguntas Frecuentes</h2>
+<div class="space-y-4">
+<details class="group bg-surface-container-lowest p-6 rounded-lg transition-all duration-300 open:shadow-md">
+<summary class="flex items-center justify-between cursor-pointer font-bold list-none">
+                            ¿Se integra con mi agenda actual?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-sm text-secondary leading-relaxed">Sí, nos integramos con Google Calendar, Outlook y los principales sistemas CRM del mercado médico a través de nuestra API robusta.</p>
+</details>
+<details class="group bg-surface-container-lowest p-6 rounded-lg transition-all duration-300 open:shadow-md">
+<summary class="flex items-center justify-between cursor-pointer font-bold list-none">
+                            ¿Es seguro para los datos de mis pacientes?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-sm text-secondary leading-relaxed">Absolutamente. Cumplimos con estándares internacionales de protección de datos y encriptación de punto a punto para asegurar la confidencialidad médica.</p>
+</details>
+<details class="group bg-surface-container-lowest p-6 rounded-lg transition-all duration-300 open:shadow-md">
+<summary class="flex items-center justify-between cursor-pointer font-bold list-none">
+                            ¿Qué pasa si un paciente hace una pregunta compleja?
+                            <span class="material-symbols-outlined group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<p class="mt-4 text-sm text-secondary leading-relaxed">Nuestra IA está entrenada para identificar intenciones. Si detecta una consulta que requiere atención humana, escala automáticamente la conversación a tu equipo.</p>
+</details>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 bg-surface">
+<div class="max-w-5xl mx-auto px-6">
+<div class="bg-gradient-to-br from-primary to-primary-container p-12 md:p-20 rounded-[2rem] text-center text-on-primary space-y-10 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-black/10 rounded-full -ml-32 -mb-32 blur-3xl"></div>
+<h2 class="font-headline text-4xl md:text-5xl font-extrabold tracking-tight relative z-10">Empieza a automatizar tus citas hoy</h2>
+<p class="text-lg opacity-90 max-w-xl mx-auto relative z-10">Únete a cientos de clínicas que ya están escalando su atención con MedFlow AI.</p>
+<div class="relative z-10 flex flex-col sm:flex-row justify-center gap-6">
+<button class="bg-white text-primary px-10 py-5 rounded-xl font-black text-lg flex items-center justify-center gap-3 shadow-xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+                            Comenzar ahora
+                        </button>
+<button class="bg-primary/20 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-xl font-bold text-lg hover:bg-primary/30 transition-all">
+                            Hablar con ventas
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-950 w-full py-12 px-6 border-t border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+<div class="space-y-4">
+<div class="text-lg font-black text-slate-900 dark:text-white font-headline">MedFlow AI</div>
+<p class="text-sm text-slate-500 max-w-sm">La solución definitiva para la gestión de citas médicas a través de inteligencia artificial conversacional.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4 md:justify-end">
+<a class="text-slate-500 hover:text-emerald-500 transition-colors text-sm underline underline-offset-4 font-label font-bold" href="#">Privacy Policy</a>
+<a class="text-slate-500 hover:text-emerald-500 transition-colors text-sm underline underline-offset-4 font-label font-bold" href="#">Terms of Service</a>
+<a class="text-slate-500 hover:text-emerald-500 transition-colors text-sm underline underline-offset-4 font-label font-bold" href="#">Contact Support</a>
+<a class="text-slate-500 hover:text-emerald-500 transition-colors text-sm underline underline-offset-4 font-label font-bold" href="#">API Docs</a>
+</div>
+<div class="md:col-span-2 pt-8 mt-8 border-t border-slate-200 dark:border-slate-800 text-center md:text-left text-slate-400 text-xs">
+                © 2024 MedFlow AI. All rights reserved.
+            </div>
+</div>
+</footer>
+<!-- SideNavBar (WhatsApp Floating CTA) -->
+<div class="fixed bottom-8 right-8 rounded-full p-4 z-50 bg-emerald-500/90 dark:bg-emerald-600/90 backdrop-blur-lg shadow-2xl shadow-emerald-500/40 flex items-center justify-center animate-bounce-subtle hover:scale-110 hover:rotate-3 transition-all duration-300 cursor-pointer group">
+<div class="flex items-center gap-3 pr-2">
+<div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div class="text-white">
+<p class="text-[10px] font-bold uppercase tracking-wider opacity-80 leading-none">Always Online</p>
+<p class="font-headline font-bold text-sm">Chat Now</p>
+</div>
+</div>
+</div>
+</body></html>
